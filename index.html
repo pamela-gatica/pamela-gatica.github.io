@@ -100,6 +100,13 @@
   .stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
   .stat-box { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08); border-radius: 3px; padding: 0.8rem; }
   .stat-box .num { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 600; color: var(--gold-bright); line-height: 1; display: block; }
+  .building { margin-top: 1.4rem; padding-top: 1.2rem; border-top: 1px solid rgba(255,255,255,0.1); position: relative; z-index: 1; }
+  .building-label { font-size: 0.62rem; color: var(--gold-bright); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.7rem; display: block; }
+  .building a, .building div.item { display: flex; justify-content: space-between; align-items: baseline; gap: 0.8rem; padding: 0.45rem 0; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.06); }
+  .building a:last-child, .building div.item:last-child { border-bottom: none; }
+  .building strong { font-size: 0.8rem; font-weight: 500; color: white; white-space: nowrap; }
+  .building a span, .building div.item span { font-size: 0.68rem; color: rgba(255,255,255,0.5); font-weight: 300; text-align: right; }
+  .building a:hover strong { color: var(--gold-bright); }
   .stat-box .lbl { font-size: 0.65rem; color: rgba(255,255,255,0.45); margin-top: 0.2rem; display: block; letter-spacing: 0.05em; text-transform: uppercase; }
 
   /* SECTIONS */
@@ -247,7 +254,7 @@
     <div class="hero-text">
       <div class="hero-tag">Available for opportunities</div>
       <h1>Where <em>people insight</em> meets the power of data.</h1>
-      <p class="hero-desc">HR professional with 7+ years of combined experience in HR, data management, and reporting in high-accountability environments — bringing together deep people expertise and a Canadian Graduate Certificate in Data Analytics to drive smarter organizational decisions.</p>
+      <p class="hero-desc">HR professional with 7+ years of combined experience in HR, data management, and reporting in high-accountability environments — bringing together deep people expertise and a Canadian Graduate Certificate in Data Analytics to drive smarter organizational decisions. Today I also build web apps and business tools for my own ventures and community organizations.</p>
       <div class="hero-cta">
         <a href="#contact" class="btn btn-primary">Get in touch</a>
         <a href="#projects" class="btn btn-gold">View projects</a>
@@ -263,6 +270,12 @@
           <div class="stat-box"><span class="num">25+</span><span class="lbl">Certifications</span></div>
           <div class="stat-box"><span class="num">7+</span><span class="lbl">Years Exp.</span></div>
           <div class="stat-box"><span class="num">ES·EN</span><span class="lbl">Bilingual</span></div>
+        </div>
+        <div class="building">
+          <span class="building-label">Currently building</span>
+          <a href="https://rhemadyn.com" target="_blank"><strong>RhemaDyn Solutions</strong><span>Founder · Web &amp; apps</span></a>
+          <a href="https://sebacreasweet.com" target="_blank"><strong>Seba_Crea Sweet Creations</strong><span>Co-owner · Orders platform</span></a>
+          <div class="item"><strong>Community platforms</strong><span>Volunteer · 2 organizations</span></div>
         </div>
       </div>
     </div>
