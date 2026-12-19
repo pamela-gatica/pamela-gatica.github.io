@@ -205,6 +205,8 @@
     #certifications .cert-grid > div { grid-column: span 1 !important; }
     section, .skills-inner { padding: 3.5rem 1.5rem; }
     .edu-item { grid-template-columns: 70px 1fr; gap: 1.5rem; }
+    .edu-item:not(:last-child)::after { left: 70px; transform: translateX(calc(0.75rem - 0.5px)); }
+    .edu-content::before { left: -0.75rem; }
     footer { padding: 2rem 1.5rem; }
   }
 </style>
@@ -257,7 +259,7 @@
         <h3>Pamela Gatica</h3>
         <p class="role">HR & Data Analytics · Windsor, ON · Canada</p>
         <div class="stat-row">
-          <div class="stat-box"><span class="num">16</span><span class="lbl">Projects</span></div>
+          <div class="stat-box"><span class="num">18</span><span class="lbl">Projects</span></div>
           <div class="stat-box"><span class="num">25+</span><span class="lbl">Certifications</span></div>
           <div class="stat-box"><span class="num">7+</span><span class="lbl">Years Exp.</span></div>
           <div class="stat-box"><span class="num">ES·EN</span><span class="lbl">Bilingual</span></div>
@@ -467,7 +469,36 @@
     <div class="category-spacer"></div>
     <div class="category-header">
       <span class="category-header-label">Web &amp; App Development</span>
-      <span class="category-header-count">4 projects</span>
+      <span class="category-header-count">6 projects</span>
+    </div>
+
+    <div class="project-card">
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:1rem;">
+        <span class="project-tag" style="margin-bottom:0;">Full-Stack · Own Business</span>
+        <span class="ai-badge">AI-Augmented</span>
+      </div>
+      <h4>RhemaDyn Solutions — Website &amp; Business Panel</h4>
+      <p>Bilingual (EN/ES) website for my web development business, paired with a private admin panel to run it. Visitors request a project through the site; the panel manages requests, clients, proposals, billing and online payments (Stripe), a calendar, finances, and visit analytics, with email notifications and push alerts to my phone. Secured with CSRF protection, rate limiting, and a strict Content Security Policy. Developed with Claude (Anthropic) as AI pair-programmer.</p>
+      <div class="project-techs"><span class="tech">Python</span><span class="tech">Flask</span><span class="tech">PostgreSQL</span><span class="tech">SQLAlchemy</span><span class="tech">Stripe</span><span class="tech">Railway</span><span class="tech">PWA</span><span class="tech">i18n</span></div>
+      <div class="project-links">
+        <a href="https://rhemadyn.com" target="_blank" class="project-link">Visit site →</a>
+        <span style="width:1px;height:12px;background:var(--border);display:inline-block;"></span>
+        <span style="font-size:0.68rem;color:var(--ink-muted);">Built with Claude AI (Anthropic)</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:1rem;">
+        <span class="project-tag" style="margin-bottom:0;">Full-Stack · Small Business</span>
+        <span class="ai-badge">AI-Augmented</span>
+      </div>
+      <h4>Seba_Crea Sweet Creations — Orders Platform</h4>
+      <p>Bilingual (EN/ES) website and order-management panel for a handcrafted cake-topper business I co-own. Customers request quotes with reference photos; the private panel handles orders and quotations, card payments, inventory, recipes, finances, and visit tracking, with email notifications and push alerts. Running in production on its own domain. Developed with Claude (Anthropic) as AI pair-programmer.</p>
+      <div class="project-techs"><span class="tech">Python</span><span class="tech">Flask</span><span class="tech">PostgreSQL</span><span class="tech">SQLAlchemy</span><span class="tech">Pillow</span><span class="tech">Railway</span><span class="tech">PWA</span><span class="tech">i18n</span></div>
+      <div class="project-links">
+        <a href="https://sebacreasweet.com" target="_blank" class="project-link">Visit site →</a>
+        <span style="width:1px;height:12px;background:var(--border);display:inline-block;"></span>
+        <span style="font-size:0.68rem;color:var(--ink-muted);">Built with Claude AI (Anthropic)</span>
+      </div>
     </div>
 
     <div class="project-card">
@@ -490,7 +521,7 @@
         <span class="ai-badge">AI-Augmented</span>
       </div>
       <h4>Community Management Platform — PWA</h4>
-      <p>End-to-end web application for a nonprofit organization, deployed in production with real users. Includes real-time messaging (WebSockets), push notifications (VAPID), ministry scheduling with role-based access, multilingual support (ES/EN), announcements with PDF viewer, password recovery via email API, and a daily Bible verse feed. Installable as a native app on iOS and Android. Developed in collaboration with Claude (Anthropic) as AI pair-programmer.</p>
+      <p>End-to-end web application deployed in production for two community organizations, with real users. I volunteer as its developer and administrator. Includes real-time messaging (WebSockets), push notifications (VAPID), ministry scheduling with role-based access, multilingual support (ES/EN), announcements with PDF viewer, password recovery via email API, and a daily Bible verse feed. Installable as a native app on iOS and Android. Developed in collaboration with Claude (Anthropic) as AI pair-programmer.</p>
       <div class="project-techs"><span class="tech">Python</span><span class="tech">Flask</span><span class="tech">PostgreSQL</span><span class="tech">Socket.IO</span><span class="tech">SQLAlchemy</span><span class="tech">Railway</span><span class="tech">Cloudinary</span><span class="tech">PWA</span><span class="tech">i18n</span></div>
       <div class="project-links">
         <a href="https://claude.ai/code/artifact/4d65511b-7b4f-495f-b49f-2360d068a766" target="_blank" class="project-link">Architecture overview →</a>
@@ -533,6 +564,30 @@
   <p class="section-label">Education & Background</p>
   <h2 class="section-title">A foundation built across two countries.</h2>
   <div class="edu-timeline fade-in">
+    <div class="edu-item">
+      <div class="edu-year">Dec 2026–Present</div>
+      <div class="edu-content">
+        <h4>Founder &amp; Digital Solutions Developer</h4>
+        <p class="inst">RhemaDyn Solutions · Self-Employed · Windsor, Ontario (Remote)</p>
+        <p>Founded a digital solutions business that designs and builds custom websites, web applications, dashboards, and business management tools for small businesses and new ventures getting started online.</p>
+      </div>
+    </div>
+    <div class="edu-item">
+      <div class="edu-year">Nov 2026–Present</div>
+      <div class="edu-content">
+        <h4>Co-Owner &amp; Business Administrator</h4>
+        <p class="inst">Seba_Crea Sweet Creations · Self-Employed · Windsor, Ontario (Remote)</p>
+        <p>Co-own a Canadian small business specializing in handcrafted edible cake toppers and personalized decorations. Manage daily operations, including customer inquiries, quotations, order processing, and delivery coordination, supported by a custom order-management platform I built.</p>
+      </div>
+    </div>
+    <div class="edu-item">
+      <div class="edu-year">Apr 2026–Present</div>
+      <div class="edu-content">
+        <h4>Application Developer &amp; Administrator (Volunteer)</h4>
+        <p class="inst">Community Organizations · Windsor, Ontario (Hybrid)</p>
+        <p>Designed, developed, and currently administer centralized management platforms for two community organizations, integrating member records, scheduling, communications, and administrative workflows across web, mobile, and TV.</p>
+      </div>
+    </div>
     <div class="edu-item">
       <div class="edu-year">2024–2026</div>
       <div class="edu-content">
