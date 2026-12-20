@@ -1,228 +1,298 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="js">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Pamela Gatica — HR & Data Analytics</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+<title>Pamela Gatica — HR, Data Analytics &amp; Web Development</title>
+<meta name="description" content="Pamela Gatica — HR professional, data analyst and web &amp; app developer in Windsor, Ontario. Founder of RhemaDyn Solutions." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
-    --blue: #1E3A5F;
-    --blue-mid: #2E5484;
-    --blue-light: #EBF1F8;
-    --gold: #B8962E;
-    --gold-light: #F5EDD6;
-    --gold-bright: #D4A843;
-    --silver: #8A9BB0;
-    --silver-light: #F0F3F7;
-    --ink: #0F1E2E;
-    --ink-soft: #3D5166;
-    --ink-muted: #7A90A4;
-    --surface: #EDEEF2;
-    --white: #F5F6FA;
-    --border: rgba(30,58,95,0.1);
+    color-scheme: dark;
+    --bg: #060D1A;
+    --bg-2: #0A1426;
+    --card: rgba(16,30,54,0.72);
+    --card-solid: #0F1C33;
+    --card-hover: rgba(22,40,72,0.85);
+    --accent: #4DA3FF;
+    --accent-2: #7CC4FF;
+    --gold: #D4A843;
+    --gold-bright: #F0C766;
+    --gold-light: rgba(212,168,67,0.12);
+    --blue: #EAF0FA;           /* headings */
+    --blue-mid: #4DA3FF;
+    --blue-light: rgba(77,163,255,0.12);
+    --silver-light: rgba(255,255,255,0.04);
+    --ink: #E6EDF7;
+    --ink-soft: #B3C1D6;
+    --ink-muted: #8296B0;
+    --surface: var(--bg);
+    --border: rgba(125,165,225,0.14);
+    --border-strong: rgba(125,165,225,0.26);
+    --mono: 'JetBrains Mono', ui-monospace, monospace;
+    --display: 'Space Grotesk', 'Inter', sans-serif;
   }
   html { scroll-behavior: smooth; }
-  body { font-family: 'Inter', sans-serif; background: var(--surface); color: var(--ink); overflow-x: hidden; }
+  body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--ink); overflow-x: hidden; }
+  ::selection { background: rgba(77,163,255,0.35); color: white; }
+
+  /* BACKGROUND */
+  .bg-fx { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+  .bg-grid { position: absolute; inset: -1px; background-image: linear-gradient(rgba(125,165,225,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(125,165,225,0.06) 1px, transparent 1px); background-size: 56px 56px; mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, #000 30%, transparent 80%); -webkit-mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, #000 30%, transparent 80%); }
+  .bg-glow { position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.45; animation: drift 18s ease-in-out infinite alternate; }
+  .bg-glow.g1 { width: 520px; height: 520px; top: -160px; right: -120px; background: radial-gradient(circle, rgba(77,163,255,0.55), transparent 70%); }
+  .bg-glow.g2 { width: 420px; height: 420px; top: 40%; left: -180px; background: radial-gradient(circle, rgba(212,168,67,0.35), transparent 70%); animation-delay: -6s; }
+  .bg-glow.g3 { width: 380px; height: 380px; bottom: -160px; right: 20%; background: radial-gradient(circle, rgba(90,110,255,0.3), transparent 70%); animation-delay: -12s; }
+  @keyframes drift { from { transform: translate(0,0) scale(1); } to { transform: translate(40px,30px) scale(1.12); } }
 
   /* NAV */
   nav {
     position: fixed; top: 0; left: 0; right: 0; z-index: 100;
     display: flex; align-items: center; justify-content: space-between;
-    padding: 1.1rem 3rem;
-    background: rgba(247,249,252,0.95);
-    backdrop-filter: blur(10px);
+    padding: 1rem 3rem;
+    background: rgba(6,13,26,0.72);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--border);
   }
-  .nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-weight: 600; color: var(--blue); text-decoration: none; letter-spacing: 0.02em; }
-  .nav-links { display: flex; gap: 2rem; list-style: none; }
-  .nav-links a { font-size: 0.78rem; font-weight: 500; color: var(--ink-muted); text-decoration: none; letter-spacing: 0.08em; text-transform: uppercase; transition: color 0.2s; }
-  .nav-links a:hover { color: var(--gold); }
+  .nav-logo { font-family: var(--mono); font-size: 0.95rem; font-weight: 500; color: var(--ink); text-decoration: none; letter-spacing: 0.01em; }
+  .nav-logo b { color: var(--accent); font-weight: 500; }
+  .nav-logo i { color: var(--gold); font-style: normal; }
+  .nav-links { display: flex; gap: 1.8rem; list-style: none; align-items: center; }
+  .nav-links a { font-size: 0.76rem; font-weight: 500; color: var(--ink-muted); text-decoration: none; letter-spacing: 0.08em; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--accent-2); }
 
   /* HERO */
   .hero {
     min-height: 100vh;
-    display: grid; grid-template-columns: 1fr 1fr;
-    align-items: center; gap: 5rem;
-    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 1.1fr 0.9fr;
+    align-items: center; gap: 4rem;
+    max-width: 1140px; margin: 0 auto;
     padding: 7rem 3rem 4rem;
   }
   .hero-tag {
-    display: inline-flex; align-items: center; gap: 8px;
-    font-size: 0.7rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase;
-    color: var(--gold); border: 1px solid var(--gold); padding: 0.4rem 1rem;
-    border-radius: 2px; margin-bottom: 1.8rem;
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: var(--mono); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.04em;
+    color: var(--accent-2); border: 1px solid rgba(77,163,255,0.35); background: rgba(77,163,255,0.08); padding: 0.45rem 0.95rem;
+    border-radius: 999px; margin-bottom: 1.6rem;
   }
-  .hero-tag::before { content: ''; width: 6px; height: 6px; background: var(--gold); border-radius: 50%; }
+  .hero-tag::before { content: ''; width: 7px; height: 7px; background: #3DDC97; border-radius: 50%; box-shadow: 0 0 0 4px rgba(61,220,151,0.18); animation: pulse 1.8s infinite; }
+  .hero-roles { font-family: var(--mono); font-size: 0.8rem; color: var(--ink-muted); margin-bottom: 1.1rem; letter-spacing: 0.02em; }
+  .hero-roles span { color: var(--gold); }
   .hero h1 {
-    font-family: 'Cormorant Garamond', serif; font-size: clamp(2.8rem, 5vw, 4.4rem);
-    line-height: 1.08; letter-spacing: -0.01em; margin-bottom: 1.5rem; font-weight: 600;
+    font-family: var(--display); font-size: clamp(2.5rem, 5vw, 4.1rem);
+    line-height: 1.05; letter-spacing: -0.03em; margin-bottom: 1.3rem; font-weight: 700; color: white;
   }
-  .hero h1 em { font-style: italic; color: var(--gold); }
-  .hero-desc { font-size: 0.97rem; line-height: 1.9; color: var(--ink-soft); max-width: 430px; margin-bottom: 2.5rem; font-weight: 300; }
-  .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
-  .btn { display: inline-block; padding: 0.8rem 2rem; font-weight: 500; font-size: 0.85rem; text-decoration: none; transition: all 0.22s; cursor: pointer; border: none; font-family: 'Inter', sans-serif; letter-spacing: 0.03em; }
-  .btn-primary { background: var(--blue); color: white; border-radius: 2px; }
-  .btn-primary:hover { background: var(--blue-mid); transform: translateY(-1px); }
-  .btn-gold { background: transparent; color: var(--gold); border: 1.5px solid var(--gold); border-radius: 2px; }
-  .btn-gold:hover { background: var(--gold-light); }
+  .hero h1 em { font-style: normal; background: linear-gradient(100deg, var(--accent) 0%, var(--accent-2) 40%, var(--gold-bright) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .typed { font-family: var(--mono); font-size: 0.95rem; color: var(--ink-soft); margin-bottom: 1.4rem; min-height: 1.5em; }
+  .typed .prompt { color: var(--gold); }
+  .typed .word { color: var(--accent-2); }
+  .typed .caret { display: inline-block; width: 8px; height: 1.05em; background: var(--accent); vertical-align: -0.15em; margin-left: 2px; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .hero-desc { font-size: 0.98rem; line-height: 1.85; color: var(--ink-soft); max-width: 500px; margin-bottom: 2.2rem; font-weight: 300; }
+  .hero-cta { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.85rem 1.6rem; font-weight: 500; font-size: 0.85rem; text-decoration: none; transition: all 0.22s; cursor: pointer; border: none; font-family: 'Inter', sans-serif; letter-spacing: 0.01em; border-radius: 8px; }
+  .btn-primary { background: linear-gradient(135deg, var(--accent), #2F7FE0); color: white; box-shadow: 0 8px 24px -8px rgba(77,163,255,0.6); }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 30px -8px rgba(77,163,255,0.8); }
+  .btn-gold { background: transparent; color: var(--gold-bright); border: 1px solid rgba(212,168,67,0.55); }
+  .btn-gold:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .btn-ghost { background: rgba(255,255,255,0.04); color: var(--ink); border: 1px solid var(--border-strong); }
+  .btn-ghost:hover { border-color: var(--accent); color: white; transform: translateY(-2px); }
 
   /* HERO CARD */
   .hero-visual { display: flex; align-items: center; justify-content: center; position: relative; }
   .hero-card {
-    background: var(--blue); border-radius: 4px;
-    padding: 2.5rem; width: 100%; max-width: 350px;
+    background: linear-gradient(160deg, rgba(20,38,70,0.9), rgba(10,20,38,0.92));
+    border: 1px solid var(--border-strong); border-radius: 16px;
+    padding: 2rem; width: 100%; max-width: 380px;
     position: relative; overflow: hidden;
+    box-shadow: 0 30px 80px -30px rgba(77,163,255,0.45), inset 0 1px 0 rgba(255,255,255,0.06);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
   }
   .hero-card::before {
-    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
-    background: linear-gradient(90deg, var(--gold), var(--gold-bright), var(--gold));
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent), var(--gold-bright), transparent);
   }
-  .hero-card::after {
-    content: ''; position: absolute; bottom: -40px; right: -40px;
-    width: 140px; height: 140px;
-    border: 1px solid rgba(184,150,46,0.15); border-radius: 50%;
-  }
+  .card-bar { display: flex; align-items: center; gap: 6px; margin: -0.6rem 0 1.4rem; }
+  .card-bar i { width: 9px; height: 9px; border-radius: 50%; background: rgba(255,255,255,0.15); }
+  .card-bar i:nth-child(1) { background: #FF6B6B; } .card-bar i:nth-child(2) { background: #F0C766; } .card-bar i:nth-child(3) { background: #3DDC97; }
+  .card-bar span { margin-left: auto; font-family: var(--mono); font-size: 0.66rem; color: var(--ink-muted); }
+  .card-head { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.4rem; }
   .avatar {
-    width: 64px; height: 64px; border-radius: 50%;
-    border: 2px solid var(--gold);
+    width: 56px; height: 56px; border-radius: 14px; flex-shrink: 0;
     display: flex; align-items: center; justify-content: center;
-    font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 600;
-    color: var(--gold); margin-bottom: 1.2rem;
-    background: rgba(184,150,46,0.1);
+    font-family: var(--display); font-size: 1.25rem; font-weight: 700;
+    color: white; background: linear-gradient(135deg, var(--accent), #2F55C8 60%, var(--gold));
+    box-shadow: 0 8px 22px -8px rgba(77,163,255,0.7);
   }
-  .hero-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 600; color: white; margin-bottom: 0.2rem; }
-  .hero-card .role { font-size: 0.75rem; color: rgba(255,255,255,0.5); margin-bottom: 1.8rem; font-weight: 300; letter-spacing: 0.03em; }
-  .open-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 0.7rem; font-weight: 500; color: var(--gold); border: 1px solid rgba(184,150,46,0.4); padding: 0.3rem 0.75rem; border-radius: 2px; margin-bottom: 1.2rem; }
+  .hero-card h3 { font-family: var(--display); font-size: 1.2rem; font-weight: 600; color: white; margin-bottom: 0.15rem; }
+  .hero-card .role { font-size: 0.72rem; color: var(--ink-muted); font-weight: 400; }
   .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold-bright); animation: pulse 1.8s infinite; }
-  @keyframes pulse { 0%,100%{opacity:1}50%{opacity:0.3} }
-  .stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
-  .stat-box { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08); border-radius: 3px; padding: 0.8rem; }
-  .stat-box .num { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 600; color: var(--gold-bright); line-height: 1; display: block; }
-  .building { margin-top: 1.4rem; padding-top: 1.2rem; border-top: 1px solid rgba(255,255,255,0.1); position: relative; z-index: 1; }
-  .building-label { font-size: 0.62rem; color: var(--gold-bright); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.7rem; display: block; }
-  .building a, .building div.item { display: flex; justify-content: space-between; align-items: baseline; gap: 0.8rem; padding: 0.45rem 0; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.06); }
-  .building a:last-child, .building div.item:last-child { border-bottom: none; }
+  @keyframes pulse { 0%,100%{opacity:1}50%{opacity:0.35} }
+  .stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.55rem; }
+  .stat-box { background: rgba(255,255,255,0.035); border: 1px solid var(--border); border-radius: 10px; padding: 0.8rem 0.9rem; transition: border-color 0.2s; }
+  .stat-box:hover { border-color: rgba(77,163,255,0.45); }
+  .stat-box .num { font-family: var(--display); font-size: 1.45rem; font-weight: 700; color: white; line-height: 1; display: block; }
+  .stat-box .lbl { font-family: var(--mono); font-size: 0.6rem; color: var(--ink-muted); margin-top: 0.3rem; display: block; letter-spacing: 0.06em; text-transform: uppercase; }
+  .building { margin-top: 1.3rem; padding-top: 1.1rem; border-top: 1px dashed var(--border-strong); position: relative; z-index: 1; }
+  .building-label { font-family: var(--mono); font-size: 0.66rem; color: var(--gold); letter-spacing: 0.04em; margin-bottom: 0.6rem; display: block; }
+  .building a, .building div.item { display: flex; justify-content: space-between; align-items: baseline; gap: 0.8rem; padding: 0.5rem 0.6rem; margin: 0 -0.6rem; text-decoration: none; border-radius: 6px; transition: background 0.2s; }
+  .building a:hover { background: rgba(77,163,255,0.08); }
   .building strong { font-size: 0.8rem; font-weight: 500; color: white; white-space: nowrap; }
-  .building a span, .building div.item span { font-size: 0.68rem; color: rgba(255,255,255,0.5); font-weight: 300; text-align: right; }
-  .building a:hover strong { color: var(--gold-bright); }
-  .stat-box .lbl { font-size: 0.65rem; color: rgba(255,255,255,0.45); margin-top: 0.2rem; display: block; letter-spacing: 0.05em; text-transform: uppercase; }
+  .building strong::before { content: '▸ '; color: var(--accent); }
+  .building a span, .building div.item span { font-size: 0.68rem; color: var(--ink-muted); font-weight: 300; text-align: right; }
+  .building a:hover strong { color: var(--accent-2); }
 
   /* SECTIONS */
-  section { max-width: 1100px; margin: 0 auto; padding: 5.5rem 3rem; position: relative; z-index: 1; }
-  .section-label { font-size: 0.68rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.75rem; display: flex; align-items: center; gap: 10px; }
-  .section-label::after { content: ''; flex: 1; max-width: 40px; height: 1px; background: var(--gold); opacity: 0.4; }
-  .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.8rem, 3vw, 2.8rem); letter-spacing: -0.01em; margin-bottom: 3rem; max-width: 580px; line-height: 1.2; font-weight: 600; }
-  .divider { width: 100%; height: 1px; background: var(--border); }
+  section { max-width: 1140px; margin: 0 auto; padding: 5.5rem 3rem; position: relative; z-index: 1; }
+  .section-label { font-family: var(--mono); font-size: 0.74rem; font-weight: 500; letter-spacing: 0.02em; color: var(--accent-2); margin-bottom: 0.8rem; display: flex; align-items: center; gap: 10px; }
+  .section-label::before { content: '//'; color: var(--gold); }
+  .section-label::after { content: ''; flex: 1; max-width: 60px; height: 1px; background: linear-gradient(90deg, var(--accent), transparent); }
+  .section-title { font-family: var(--display); font-size: clamp(1.8rem, 3.2vw, 2.7rem); letter-spacing: -0.02em; margin-bottom: 3rem; max-width: 640px; line-height: 1.15; font-weight: 700; color: white; }
+  .divider { width: 100%; height: 1px; background: linear-gradient(90deg, transparent, var(--border-strong), transparent); position: relative; z-index: 1; }
+
+  /* SERVICES */
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+  .service { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 1.8rem; position: relative; overflow: hidden; transition: transform 0.25s, border-color 0.25s, background 0.25s; }
+  .service::after { content: ''; position: absolute; inset: auto -40% -60% auto; width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(circle, rgba(77,163,255,0.22), transparent 70%); opacity: 0; transition: opacity 0.3s; }
+  .service:hover { transform: translateY(-4px); border-color: rgba(77,163,255,0.45); background: var(--card-hover); }
+  .service:hover::after { opacity: 1; }
+  .service-icon { width: 46px; height: 46px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--accent-2); background: rgba(77,163,255,0.1); border: 1px solid rgba(77,163,255,0.3); margin-bottom: 1.2rem; }
+  .service h4 { font-family: var(--display); font-size: 1.12rem; font-weight: 600; color: white; margin-bottom: 0.55rem; }
+  .service p { font-size: 0.84rem; line-height: 1.75; color: var(--ink-soft); font-weight: 300; margin-bottom: 1rem; }
+  .service code { font-family: var(--mono); font-size: 0.66rem; color: var(--ink-muted); }
+  .cta-band { margin-top: 1.6rem; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; padding: 1.4rem 1.8rem; border-radius: 14px; border: 1px solid rgba(212,168,67,0.35); background: linear-gradient(110deg, rgba(212,168,67,0.1), rgba(77,163,255,0.08)); }
+  .cta-band p { font-size: 0.92rem; color: var(--ink-soft); font-weight: 300; }
+  .cta-band p strong { color: white; font-weight: 600; font-family: var(--display); font-size: 1.05rem; display: block; margin-bottom: 0.15rem; }
 
   /* ABOUT */
   .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
   .about-text p { font-size: 0.95rem; line-height: 1.9; color: var(--ink-soft); margin-bottom: 1.2rem; font-weight: 300; }
   .about-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
-  .pill { font-size: 0.75rem; padding: 0.35rem 0.9rem; border: 1px solid var(--border); color: var(--ink-soft); background: white; border-radius: 2px; }
-  .about-meta { display: flex; flex-direction: column; gap: 0.85rem; }
-  .meta-item { display: flex; align-items: flex-start; gap: 1rem; padding: 1.1rem 1.2rem; background: #ffffff; border-radius: 3px; border-left: 3px solid var(--gold); border-top: 1px solid var(--border); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-  .meta-icon { width: 34px; height: 34px; border-radius: 3px; background: var(--gold-light); display: flex; align-items: center; justify-content: center; font-size: 0.95rem; flex-shrink: 0; }
-  .meta-item strong { display: block; font-weight: 500; font-size: 0.85rem; margin-bottom: 0.15rem; color: var(--blue); }
+  .pill { font-family: var(--mono); font-size: 0.7rem; padding: 0.38rem 0.85rem; border: 1px solid var(--border-strong); color: var(--ink-soft); background: rgba(255,255,255,0.03); border-radius: 999px; }
+  .about-meta { display: flex; flex-direction: column; gap: 0.8rem; }
+  .meta-item { display: flex; align-items: flex-start; gap: 1rem; padding: 1.1rem 1.2rem; background: var(--card); border-radius: 12px; border: 1px solid var(--border); border-left: 3px solid var(--gold); }
+  .meta-icon { width: 34px; height: 34px; border-radius: 8px; background: var(--gold-light); display: flex; align-items: center; justify-content: center; font-size: 0.95rem; flex-shrink: 0; }
+  .meta-item strong { display: block; font-weight: 500; font-size: 0.85rem; margin-bottom: 0.15rem; color: white; }
   .meta-item span { font-size: 0.78rem; color: var(--ink-muted); font-weight: 300; }
 
   /* SKILLS */
-  .skills-bg { background: var(--blue); }
-  .skills-inner { max-width: 1100px; margin: 0 auto; padding: 5.5rem 3rem; }
-  .skills-inner .section-label { color: var(--gold-bright); }
-  .skills-inner .section-label::after { background: var(--gold-bright); }
-  .skills-inner .section-title { color: white; }
-  .skills-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; }
-  .skill-card { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 3px; padding: 1.75rem 1.6rem; transition: transform 0.2s, border-color 0.2s, background 0.2s; position: relative; overflow: hidden; }
-  .skill-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--gold-bright); opacity: 0.55; transition: opacity 0.2s; }
-  .skill-card:hover { transform: translateY(-3px); border-color: rgba(212,168,67,0.35); background: rgba(255,255,255,0.09); }
+  .skills-bg { background: linear-gradient(180deg, rgba(10,20,38,0.6), rgba(10,20,38,0.9)); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); position: relative; z-index: 1; }
+  .skills-inner { max-width: 1140px; margin: 0 auto; padding: 5.5rem 3rem; }
+  .skills-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1.1rem; }
+  .skills-grid > .skill-card { grid-column: span 2; }
+  .skills-grid > .skill-card:nth-child(n+4) { grid-column: span 3; }
+  .skill-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 1.6rem 1.4rem; transition: transform 0.2s, border-color 0.2s, background 0.2s; position: relative; overflow: hidden; }
+  .skill-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--accent), var(--gold-bright)); opacity: 0.5; transition: opacity 0.2s; }
+  .skill-card:hover { transform: translateY(-4px); border-color: rgba(77,163,255,0.4); background: var(--card-hover); }
   .skill-card:hover::before { opacity: 1; }
   .skill-card-head { display: flex; align-items: center; gap: 0.85rem; margin-bottom: 1.2rem; }
-  .skill-card-icon { width: 42px; height: 42px; border-radius: 4px; background: rgba(212,168,67,0.14); border: 1px solid rgba(212,168,67,0.35); color: var(--gold-bright); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-  .skill-card h4 { font-weight: 500; font-size: 1.02rem; line-height: 1.25; color: white; letter-spacing: 0.02em; }
+  .skill-card-icon { width: 42px; height: 42px; border-radius: 10px; background: rgba(212,168,67,0.12); border: 1px solid rgba(212,168,67,0.35); color: var(--gold-bright); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .skill-card-icon.blue { background: rgba(77,163,255,0.1); border-color: rgba(77,163,255,0.35); color: var(--accent-2); }
+  .skill-card h4 { font-family: var(--display); font-weight: 600; font-size: 1rem; line-height: 1.25; color: white; }
   .skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-  .skill-tag { font-size: 0.7rem; padding: 0.28rem 0.65rem; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14); border-radius: 2px; color: rgba(255,255,255,0.8); transition: border-color 0.2s, color 0.2s; }
-  .skill-tag:hover { border-color: rgba(212,168,67,0.5); color: white; }
+  .skill-tag { font-size: 0.7rem; padding: 0.28rem 0.6rem; background: rgba(255,255,255,0.04); border: 1px solid var(--border-strong); border-radius: 6px; color: var(--ink-soft); transition: border-color 0.2s, color 0.2s; }
+  .skill-tag:hover { border-color: rgba(77,163,255,0.6); color: white; }
 
   /* PROJECTS */
-  .projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.4rem; }
-  .category-header { grid-column: 1 / -1; display: flex; align-items: center; gap: 0.75rem; padding-bottom: 0.65rem; border-bottom: 1.5px solid var(--border); }
-  .category-header-label { font-size: 0.67rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); }
-  .category-header-count { font-size: 0.67rem; color: var(--ink-muted); font-weight: 300; letter-spacing: 0.04em; }
-  .category-header + .project-card { margin-top: 0; }
-  .category-spacer { grid-column: 1 / -1; height: 1.2rem; }
-  .project-card { background: #ffffff; border: 1px solid var(--border); border-radius: 3px; padding: 2rem; transition: transform 0.2s, box-shadow 0.2s; position: relative; overflow: hidden; }
-  .project-card::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--gold), var(--blue-mid)); transform: scaleX(0); transition: transform 0.3s; transform-origin: left; }
-  .project-card:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(30,58,95,0.08); }
+  .projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem; }
+  .category-header { grid-column: 1 / -1; display: flex; align-items: center; gap: 0.75rem; padding-bottom: 0.7rem; border-bottom: 1px solid var(--border-strong); }
+  .category-header-label { font-family: var(--mono); font-size: 0.74rem; font-weight: 500; letter-spacing: 0.02em; color: var(--gold-bright); }
+  .category-header-count { font-family: var(--mono); font-size: 0.68rem; color: var(--ink-muted); padding: 0.1rem 0.55rem; border: 1px solid var(--border); border-radius: 999px; }
+  .category-spacer { grid-column: 1 / -1; height: 1.4rem; }
+  .project-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 1.8rem; transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s; position: relative; overflow: hidden; }
+  .project-card::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--accent), var(--gold-bright)); transform: scaleX(0); transition: transform 0.35s; transform-origin: left; }
+  .project-card:hover { transform: translateY(-4px); border-color: rgba(77,163,255,0.4); box-shadow: 0 18px 40px -20px rgba(77,163,255,0.45); }
   .project-card:hover::after { transform: scaleX(1); }
-  .project-tag { font-size: 0.65rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--blue); background: var(--blue-light); padding: 0.25rem 0.65rem; border-radius: 2px; display: inline-block; margin-bottom: 1rem; }
-  .project-card h4 { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 600; margin-bottom: 0.7rem; line-height: 1.3; color: var(--blue); }
+  .project-tag { font-family: var(--mono); font-size: 0.62rem; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent-2); background: var(--blue-light); border: 1px solid rgba(77,163,255,0.25); padding: 0.25rem 0.6rem; border-radius: 6px; display: inline-block; margin-bottom: 1rem; }
+  .project-card h4 { font-family: var(--display); font-size: 1.15rem; font-weight: 600; margin-bottom: 0.7rem; line-height: 1.3; color: white; }
   .project-card p { font-size: 0.84rem; line-height: 1.8; color: var(--ink-soft); margin-bottom: 1.2rem; font-weight: 300; }
   .project-techs { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-  .tech { font-size: 0.68rem; padding: 0.22rem 0.6rem; background: var(--silver-light); border: 1px solid var(--border); border-radius: 2px; color: var(--ink-muted); }
-  .project-links { display: flex; align-items: center; gap: 0.75rem; margin-top: 1rem; flex-wrap: wrap; }
-  .project-link { font-size: 0.72rem; font-weight: 500; color: var(--blue-mid); text-decoration: none; display: inline-flex; align-items: center; gap: 4px; letter-spacing: 0.02em; border-bottom: 1px solid var(--border); padding-bottom: 1px; transition: color 0.2s, border-color 0.2s; }
-  .project-link:hover { color: var(--gold); border-color: var(--gold); }
-  .ai-badge { font-size: 0.62rem; font-weight: 500; letter-spacing: 0.07em; text-transform: uppercase; color: var(--gold); background: var(--gold-light); border: 1px solid rgba(184,150,46,0.25); padding: 0.2rem 0.55rem; border-radius: 2px; }
+  .tech { font-family: var(--mono); font-size: 0.64rem; padding: 0.22rem 0.55rem; background: var(--silver-light); border: 1px solid var(--border); border-radius: 5px; color: var(--ink-muted); }
+  .project-links { display: flex; align-items: center; gap: 0.75rem; margin-top: 1.1rem; flex-wrap: wrap; }
+  .project-link { font-size: 0.74rem; font-weight: 500; color: var(--accent-2); text-decoration: none; display: inline-flex; align-items: center; gap: 4px; letter-spacing: 0.01em; border-bottom: 1px solid rgba(77,163,255,0.3); padding-bottom: 1px; transition: color 0.2s, border-color 0.2s; }
+  .project-link:hover { color: var(--gold-bright); border-color: var(--gold-bright); }
+  .ai-badge { font-family: var(--mono); font-size: 0.6rem; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: var(--gold-bright); background: var(--gold-light); border: 1px solid rgba(212,168,67,0.35); padding: 0.22rem 0.55rem; border-radius: 6px; }
+  .project-card.featured { border-color: rgba(77,163,255,0.35); background: linear-gradient(160deg, rgba(24,46,86,0.85), rgba(14,26,48,0.85)); }
 
   /* EDUCATION */
   .edu-timeline { display: flex; flex-direction: column; }
-  .edu-item { display: grid; grid-template-columns: 120px 1fr; gap: 2.5rem; padding-bottom: 2.5rem; position: relative; }
-  .edu-item:not(:last-child)::after { content: ''; position: absolute; left: 120px; top: 8px; bottom: 0; width: 1px; background: var(--border); transform: translateX(calc(-2.5rem + 0.5px)); }
-  .edu-year { font-size: 0.72rem; color: var(--gold); font-weight: 500; padding-top: 0.15rem; text-align: right; letter-spacing: 0.05em; }
-  .edu-content { background: #ffffff; border: 1px solid var(--border); border-radius: 3px; padding: 1.4rem 1.5rem; position: relative; }
-  .edu-content::before { content: ''; position: absolute; left: -2.5rem; top: 1.1rem; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); border: 2px solid var(--surface); box-shadow: 0 0 0 2px var(--gold); transform: translateX(-50%); }
-  .edu-content h4 { font-weight: 500; font-size: 0.92rem; margin-bottom: 0.2rem; color: var(--blue); }
+  .edu-item { display: grid; grid-template-columns: 130px 1fr; gap: 2.5rem; padding-bottom: 1.6rem; position: relative; }
+  .edu-item:not(:last-child)::after { content: ''; position: absolute; left: 130px; top: 8px; bottom: 0; width: 1px; background: linear-gradient(180deg, rgba(77,163,255,0.5), var(--border)); transform: translateX(calc(1.25rem - 0.5px)); }
+  .edu-year { font-family: var(--mono); font-size: 0.7rem; color: var(--gold); font-weight: 500; padding-top: 1.25rem; text-align: right; letter-spacing: 0.02em; }
+  .edu-content { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.3rem 1.5rem; position: relative; transition: border-color 0.2s; }
+  .edu-content:hover { border-color: rgba(77,163,255,0.35); }
+  .edu-content::before { content: ''; position: absolute; left: -1.25rem; top: 1.45rem; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(77,163,255,0.18), 0 0 14px rgba(77,163,255,0.7); transform: translateX(-50%); }
+  .edu-content h4 { font-family: var(--display); font-weight: 600; font-size: 0.98rem; margin-bottom: 0.2rem; color: white; }
   .edu-content .inst { font-size: 0.78rem; color: var(--gold); font-weight: 500; margin-bottom: 0.55rem; }
-  .edu-content p { font-size: 0.8rem; line-height: 1.75; color: var(--ink-muted); font-weight: 300; }
-  .edu-badge { display: inline-flex; align-items: center; gap: 5px; font-size: 0.65rem; font-weight: 500; color: #3B6D11; background: #EAF3DE; padding: 0.2rem 0.55rem; border-radius: 2px; margin-top: 0.5rem; }
+  .edu-content p { font-size: 0.82rem; line-height: 1.75; color: var(--ink-soft); font-weight: 300; }
+  .edu-badge { display: inline-flex; align-items: center; gap: 5px; font-size: 0.66rem; font-weight: 500; color: #6FE3AE; background: rgba(61,220,151,0.1); border: 1px solid rgba(61,220,151,0.25); padding: 0.2rem 0.55rem; border-radius: 6px; margin-top: 0.5rem; }
+
+  /* CERTIFICATIONS (inline-styled cards) */
+  #certifications .cert-grid > div { border-radius: 14px !important; border-left: 1px solid var(--border) !important; border-right: 1px solid var(--border) !important; border-bottom: 1px solid var(--border) !important; transition: transform 0.2s, border-color 0.2s; }
+  #certifications .cert-grid > div:hover { transform: translateY(-3px); }
 
   /* CONTACT */
-  .contact-bg { background: var(--ink); }
-  .contact-inner { max-width: 1100px; margin: 0 auto; padding: 5.5rem 3rem; display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
-  .contact-left .section-label { color: var(--gold-bright); }
-  .contact-left .section-label::after { background: var(--gold-bright); }
-  .contact-left .section-title { color: white; margin-bottom: 1rem; }
-  .contact-left p { color: rgba(255,255,255,0.5); font-size: 0.93rem; line-height: 1.85; font-weight: 300; }
-  .contact-links { display: flex; flex-direction: column; gap: 1rem; }
-  .contact-link { display: flex; align-items: center; gap: 1rem; text-decoration: none; padding: 1.1rem 1.4rem; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 3px; color: white; font-size: 0.88rem; transition: all 0.2s; }
-  .contact-link:hover { background: rgba(184,150,46,0.1); border-color: rgba(184,150,46,0.3); }
-  .contact-link-icon { width: 36px; height: 36px; border-radius: 3px; background: rgba(184,150,46,0.15); border: 1px solid rgba(184,150,46,0.25); display: flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 600; flex-shrink: 0; color: var(--gold-bright); }
-  .contact-link span { opacity: 0.45; font-size: 0.73rem; display: block; margin-top: 0.1rem; font-weight: 300; }
+  .contact-bg { background: linear-gradient(180deg, transparent, rgba(10,20,38,0.95)); border-top: 1px solid var(--border); position: relative; z-index: 1; }
+  .contact-inner { max-width: 1140px; margin: 0 auto; padding: 5.5rem 3rem; display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+  .contact-left .section-title { margin-bottom: 1rem; }
+  .contact-left p { color: var(--ink-soft); font-size: 0.93rem; line-height: 1.85; font-weight: 300; }
+  .contact-left p + p { margin-top: 0.9rem; }
+  .contact-left a { color: var(--accent-2); }
+  .contact-links { display: flex; flex-direction: column; gap: 0.9rem; }
+  .contact-link { display: flex; align-items: center; gap: 1rem; text-decoration: none; padding: 1.05rem 1.3rem; background: var(--card); border: 1px solid var(--border); border-radius: 12px; color: white; font-size: 0.88rem; transition: all 0.2s; }
+  .contact-link:hover { border-color: rgba(77,163,255,0.5); transform: translateX(4px); }
+  .contact-link-icon { width: 38px; height: 38px; border-radius: 10px; background: rgba(77,163,255,0.1); border: 1px solid rgba(77,163,255,0.3); display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 0.78rem; font-weight: 500; flex-shrink: 0; color: var(--accent-2); }
+  .contact-link span { color: var(--ink-muted); font-size: 0.73rem; display: block; margin-top: 0.1rem; font-weight: 300; }
 
   /* FOOTER */
-  footer { background: var(--ink); border-top: 1px solid rgba(255,255,255,0.06); padding: 2.5rem 3rem; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 0.5rem; }
-  .footer-left { font-family: 'Cormorant Garamond', serif; font-size: 1rem; color: rgba(255,255,255,0.35); }
-  .footer-left strong { color: var(--gold); font-weight: 600; }
-  .footer-right { font-size: 0.72rem; color: rgba(255,255,255,0.25); letter-spacing: 0.08em; text-transform: uppercase; }
-  .footer-line { width: 100%; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); opacity: 0.3; margin-bottom: 2.5rem; }
+  footer { background: rgba(6,13,26,0.98); border-top: 1px solid var(--border); padding: 2.5rem 3rem; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 0.5rem; position: relative; z-index: 1; }
+  .footer-left { font-size: 0.85rem; color: var(--ink-muted); }
+  .footer-left strong { color: var(--gold-bright); font-weight: 600; }
+  .footer-right { font-family: var(--mono); font-size: 0.68rem; color: rgba(255,255,255,0.3); letter-spacing: 0.06em; }
+  .footer-line { width: 100%; height: 1px; background: linear-gradient(90deg, transparent, var(--accent), transparent); opacity: 0.5; margin-bottom: 2rem; }
 
-  .fade-in { opacity: 1; transform: none; }
+  /* REVEAL */
+  .js .fade-in { opacity: 0; transform: translateY(22px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .js .fade-in.visible { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .js .fade-in { opacity: 1; transform: none; transition: none; }
+    .bg-glow, .typed .caret, .hero-tag::before { animation: none; }
+  }
 
-  @media (max-width: 768px) {
-    nav { padding: 1rem 1.5rem; }
-    .nav-links { display: none; }
-    .hero { grid-template-columns: 1fr; padding: 5.5rem 1.5rem 3rem; gap: 2.5rem; }
-    .hero-visual { order: -1; }
-    .about-grid, .contact-inner { grid-template-columns: 1fr; gap: 2rem; }
+  @media (max-width: 900px) {
+    .services-grid { grid-template-columns: 1fr; }
     .skills-grid { grid-template-columns: repeat(2, 1fr); }
+    .skills-grid > .skill-card, .skills-grid > .skill-card:nth-child(n+4) { grid-column: span 1; }
+    .skills-grid > .skill-card:last-child { grid-column: 1 / -1; }
+  }
+  @media (max-width: 768px) {
+    nav { padding: 0.9rem 1.25rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 6rem 1.25rem 3rem; gap: 2.5rem; min-height: auto; }
+    .about-grid, .contact-inner { grid-template-columns: 1fr; gap: 2rem; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .skills-grid > .skill-card:last-child { grid-column: auto; }
     .projects-grid { grid-template-columns: 1fr; }
     #certifications .cert-grid { grid-template-columns: 1fr !important; }
     #certifications .cert-grid > div { grid-column: span 1 !important; }
-    section, .skills-inner { padding: 3.5rem 1.5rem; }
-    .edu-item { grid-template-columns: 70px 1fr; gap: 1.5rem; }
-    .edu-item:not(:last-child)::after { left: 70px; transform: translateX(calc(0.75rem - 0.5px)); }
-    .edu-content::before { left: -0.75rem; }
-    footer { padding: 2rem 1.5rem; }
+    section, .skills-inner, .contact-inner { padding: 3.5rem 1.25rem; }
+    .edu-item { grid-template-columns: 1fr; gap: 0.4rem; padding-left: 1.4rem; }
+    .edu-item:not(:last-child)::after { left: 4px; top: 6px; transform: none; }
+    .edu-year { text-align: left; padding-top: 0; }
+    .edu-content::before { left: calc(-1.4rem + 4.5px); top: -1.15rem; }
+    .cta-band { padding: 1.2rem; }
+    footer { padding: 2rem 1.25rem; }
   }
 </style>
 </head>
 <body>
 
 <nav>
-  <a href="#" class="nav-logo">Pamela Gatica</a>
+  <a href="#" class="nav-logo"><i>&lt;</i>pamela<b>.gatica</b><i> /&gt;</i></a>
   <ul class="nav-links">
+    <li><a href="#build">Build</a></li>
     <li><a href="#about">About</a></li>
     <li><a href="#skills">Skills</a></li>
     <li><a href="#projects">Projects</a></li>
@@ -232,39 +302,39 @@
   </ul>
 </nav>
 
-<!-- DECORATIVE SHAPES -->
-<div aria-hidden="true" style="position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:hidden;">
-  <!-- large circle top right -->
-  <div style="position:absolute;top:-120px;right:-120px;width:420px;height:420px;border-radius:50%;border:1.5px solid rgba(184,150,46,0.12);"></div>
-  <div style="position:absolute;top:-60px;right:-60px;width:280px;height:280px;border-radius:50%;border:1px solid rgba(30,58,95,0.08);"></div>
-  <!-- small circle bottom left -->
-  <div style="position:absolute;bottom:18%;left:-80px;width:240px;height:240px;border-radius:50%;border:1.5px solid rgba(184,150,46,0.1);"></div>
-  <!-- tiny filled dot accent -->
-  <div style="position:absolute;top:38%;left:3%;width:10px;height:10px;border-radius:50%;background:rgba(184,150,46,0.18);"></div>
-  <div style="position:absolute;top:22%;right:8%;width:7px;height:7px;border-radius:50%;background:rgba(30,58,95,0.12);"></div>
-  <!-- diagonal line accent -->
-  <svg style="position:absolute;bottom:10%;right:5%;opacity:0.07;" width="120" height="120" viewBox="0 0 120 120"><line x1="0" y1="120" x2="120" y2="0" stroke="#1E3A5F" stroke-width="1"/><line x1="20" y1="120" x2="120" y2="20" stroke="#1E3A5F" stroke-width="1"/><line x1="40" y1="120" x2="120" y2="40" stroke="#1E3A5F" stroke-width="1"/></svg>
-  <!-- square outline mid left -->
-  <div style="position:absolute;top:55%;left:-30px;width:120px;height:120px;border:1px solid rgba(184,150,46,0.1);transform:rotate(18deg);"></div>
+<!-- BACKGROUND FX -->
+<div class="bg-fx" aria-hidden="true">
+  <div class="bg-grid"></div>
+  <div class="bg-glow g1"></div>
+  <div class="bg-glow g2"></div>
+  <div class="bg-glow g3"></div>
 </div>
 
 <!-- HERO -->
-<div style="max-width:1100px;margin:0 auto;position:relative;z-index:1;">
+<div style="max-width:1140px;margin:0 auto;position:relative;z-index:1;">
   <div class="hero">
     <div class="hero-text">
-      <div class="hero-tag">Available for opportunities</div>
-      <h1>Where <em>people insight</em> meets the power of data.</h1>
-      <p class="hero-desc">HR professional with 7+ years of combined experience in HR, data management, and reporting in high-accountability environments — bringing together deep people expertise and a Canadian Graduate Certificate in Data Analytics to drive smarter organizational decisions. Today I also build web apps and business tools for my own ventures and community organizations.</p>
+      <div class="hero-tag">Available for opportunities &amp; new projects</div>
+      <p class="hero-roles">HR <span>·</span> Data Analytics <span>·</span> Web &amp; App Development</p>
+      <h1>Where <em>people insight</em> meets the power of data &amp; code.</h1>
+      <p class="typed" aria-hidden="true"><span class="prompt">&gt;</span> I build <span class="word" id="typed-word">custom websites</span><span class="caret"></span></p>
+      <p class="hero-desc">HR professional with 7+ years of combined experience in HR, data management, and reporting in high-accountability environments, with a Canadian Graduate Certificate in Data Analytics. Today I also design and build custom websites, web apps, and dashboards for small businesses and community organizations through my own studio, RhemaDyn Solutions.</p>
       <div class="hero-cta">
-        <a href="#contact" class="btn btn-primary">Get in touch</a>
-        <a href="#projects" class="btn btn-gold">View projects</a>
+        <a href="#projects" class="btn btn-primary">View projects →</a>
+        <a href="https://rhemadyn.com" target="_blank" class="btn btn-gold">Need a website or app?</a>
+        <a href="#contact" class="btn btn-ghost">Get in touch</a>
       </div>
     </div>
     <div class="hero-visual">
       <div class="hero-card">
-        <div class="avatar">PG</div>
-        <h3>Pamela Gatica</h3>
-        <p class="role">HR & Data Analytics · Windsor, ON · Canada</p>
+        <div class="card-bar"><i></i><i></i><i></i><span>profile.json</span></div>
+        <div class="card-head">
+          <div class="avatar">PG</div>
+          <div>
+            <h3>Pamela Gatica</h3>
+            <p class="role">HR · Data · Web Dev — Windsor, ON, Canada</p>
+          </div>
+        </div>
         <div class="stat-row">
           <div class="stat-box"><span class="num">18</span><span class="lbl">Projects</span></div>
           <div class="stat-box"><span class="num">25+</span><span class="lbl">Certifications</span></div>
@@ -272,7 +342,7 @@
           <div class="stat-box"><span class="num">ES·EN</span><span class="lbl">Bilingual</span></div>
         </div>
         <div class="building">
-          <span class="building-label">Currently building</span>
+          <span class="building-label">// currently building</span>
           <a href="https://rhemadyn.com" target="_blank"><strong>RhemaDyn Solutions</strong><span>Founder · Web &amp; apps</span></a>
           <a href="https://sebacreasweet.com" target="_blank"><strong>Seba_Crea Sweet Creations</strong><span>Co-owner · Orders platform</span></a>
           <div class="item"><strong>Community platforms</strong><span>Volunteer · 2 organizations</span></div>
@@ -284,6 +354,38 @@
 
 <div class="divider"></div>
 
+<!-- WHAT I BUILD -->
+<section id="build">
+  <p class="section-label">What I build</p>
+  <h2 class="section-title">Custom web solutions, backed by data.</h2>
+  <div class="services-grid fade-in">
+    <div class="service">
+      <div class="service-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="16" rx="2"/><path d="M2 8h20"/><circle cx="5.5" cy="5.5" r=".6"/><circle cx="8" cy="5.5" r=".6"/><path d="M7 13l-2 2 2 2"/><path d="M17 13l2 2-2 2"/><path d="M13 12l-2 6"/></svg></div>
+      <h4>Custom Websites</h4>
+      <p>Bilingual, mobile-first websites for small businesses, with quote and contact forms that land straight in the owner's inbox and phone.</p>
+      <code>Flask · HTML/CSS/JS · SEO · i18n</code>
+    </div>
+    <div class="service">
+      <div class="service-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/><path d="M3 8v8"/><path d="M21 8v8"/></svg></div>
+      <h4>Web Apps &amp; Admin Panels</h4>
+      <p>Installable apps (PWA) and private panels to manage orders, clients, members, scheduling, payments, and notifications, running in production with real users.</p>
+      <code>PostgreSQL · PWA · Push · Stripe · Railway</code>
+    </div>
+    <div class="service">
+      <div class="service-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/><circle cx="19" cy="8" r="1"/></svg></div>
+      <h4>Dashboards &amp; Analytics</h4>
+      <p>Interactive dashboards and reports that turn business and people data into clear decisions, from KPIs and finances to retention and engagement.</p>
+      <code>Power BI · Python · SQL · Plotly</code>
+    </div>
+  </div>
+  <div class="cta-band fade-in">
+    <p><strong>Have a business that needs a website or app?</strong>I design and build custom solutions through RhemaDyn Solutions.</p>
+    <a href="https://rhemadyn.com" target="_blank" class="btn btn-primary">Visit RhemaDyn →</a>
+  </div>
+</section>
+
+<div class="divider"></div>
+
 <!-- ABOUT -->
 <section id="about">
   <p class="section-label">About me</p>
@@ -292,7 +394,7 @@
     <div class="about-text">
       <p>I began my career as a Military Officer in the Chilean Army, where I spent over five years leading HR and personnel management operations in demanding, high-accountability environments. That experience shaped my ability to manage complex human systems, make decisions under pressure, and communicate clearly across all levels of an organization.</p>
       <p>In 2023, I relocated to Canada and made a deliberate pivot into data: first completing a year of Computer Science at the University of Windsor, then completing the Data Analytics for Business graduate certificate at St. Clair College with Academic Distinction.</p>
-      <p>I bring a rare combination: the discipline and people expertise of a military HR background, and the technical foundation of modern data analytics.</p>
+      <p>I bring a rare combination: the discipline and people expertise of a military HR background, the technical foundation of modern data analytics, and the hands-on ability to build the web tools that organizations actually use.</p>
       <div class="about-pills">
         <span class="pill">Employee Relations</span>
         <span class="pill">People Analytics</span>
@@ -300,6 +402,7 @@
         <span class="pill">Power BI</span>
         <span class="pill">Personnel Management</span>
         <span class="pill">Statistical Analysis</span>
+        <span class="pill">Web &amp; App Development</span>
       </div>
     </div>
     <div class="about-meta">
@@ -317,7 +420,7 @@
 <div class="skills-bg" id="skills">
   <div class="skills-inner">
     <p class="section-label">Expertise</p>
-    <h2 class="section-title">Skills built across two disciplines.</h2>
+    <h2 class="section-title">Skills built across people, data &amp; code.</h2>
     <div class="skills-grid fade-in">
       <div class="skill-card">
         <div class="skill-card-head">
@@ -355,6 +458,15 @@
           <span class="skill-tag">Power BI + DAX</span><span class="skill-tag">Google BigQuery</span><span class="skill-tag">Excel / VBA</span><span class="skill-tag">MySQL</span><span class="skill-tag">Python (pandas, scikit-learn)</span><span class="skill-tag">Streamlit</span><span class="skill-tag">GitHub</span><span class="skill-tag">Workday HCM</span>
         </div>
       </div>
+      <div class="skill-card">
+        <div class="skill-card-head">
+          <div class="skill-card-icon blue"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+          <h4>Web &amp; App<br>Development</h4>
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag">Python + Flask</span><span class="skill-tag">PostgreSQL / SQLAlchemy</span><span class="skill-tag">HTML, CSS &amp; JavaScript</span><span class="skill-tag">React</span><span class="skill-tag">PWA &amp; Push Notifications</span><span class="skill-tag">REST APIs</span><span class="skill-tag">Railway Deployment</span><span class="skill-tag">Web Security</span>
+        </div>
+      </div>
     </div>
   </div>
 </div>
@@ -364,10 +476,100 @@
 <!-- PROJECTS -->
 <section id="projects">
   <p class="section-label">Projects</p>
-  <h2 class="section-title">Analytics and development work.</h2>
+  <h2 class="section-title">Development and analytics work.</h2>
   <div class="projects-grid fade-in">
 
+    <!-- ── WEB & APP DEVELOPMENT ── -->
+    <div class="category-header">
+      <span class="category-header-label">Web &amp; App Development</span>
+      <span class="category-header-count">6 projects</span>
+    </div>
+
+    <div class="project-card">
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:1rem;">
+        <span class="project-tag" style="margin-bottom:0;">Full-Stack · Own Business</span>
+        <span class="ai-badge">AI-Augmented</span>
+      </div>
+      <h4>RhemaDyn Solutions — Website &amp; Business Panel</h4>
+      <p>Bilingual (EN/ES) website for my web development business, paired with a private admin panel to run it. Visitors request a project through the site; the panel manages requests, clients, proposals, billing and online payments (Stripe), a calendar, finances, and visit analytics, with email notifications and push alerts to my phone. Secured with CSRF protection, rate limiting, and a strict Content Security Policy. Developed with Claude (Anthropic) as AI pair-programmer.</p>
+      <div class="project-techs"><span class="tech">Python</span><span class="tech">Flask</span><span class="tech">PostgreSQL</span><span class="tech">SQLAlchemy</span><span class="tech">Stripe</span><span class="tech">Railway</span><span class="tech">PWA</span><span class="tech">i18n</span></div>
+      <div class="project-links">
+        <a href="https://rhemadyn.com" target="_blank" class="project-link">Visit site →</a>
+        <span style="width:1px;height:12px;background:var(--border);display:inline-block;"></span>
+        <span style="font-size:0.68rem;color:var(--ink-muted);">Built with Claude AI (Anthropic)</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:1rem;">
+        <span class="project-tag" style="margin-bottom:0;">Full-Stack · Small Business</span>
+        <span class="ai-badge">AI-Augmented</span>
+      </div>
+      <h4>Seba_Crea Sweet Creations — Orders Platform</h4>
+      <p>Bilingual (EN/ES) website and order-management panel for a handcrafted cake-topper business I co-own. Customers request quotes with reference photos; the private panel handles orders and quotations, card payments, inventory, recipes, finances, and visit tracking, with email notifications and push alerts. Running in production on its own domain. Developed with Claude (Anthropic) as AI pair-programmer.</p>
+      <div class="project-techs"><span class="tech">Python</span><span class="tech">Flask</span><span class="tech">PostgreSQL</span><span class="tech">SQLAlchemy</span><span class="tech">Pillow</span><span class="tech">Railway</span><span class="tech">PWA</span><span class="tech">i18n</span></div>
+      <div class="project-links">
+        <a href="https://sebacreasweet.com" target="_blank" class="project-link">Visit site →</a>
+        <span style="width:1px;height:12px;background:var(--border);display:inline-block;"></span>
+        <span style="font-size:0.68rem;color:var(--ink-muted);">Built with Claude AI (Anthropic)</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:1rem;">
+        <span class="project-tag" style="margin-bottom:0;">Full-Stack · Personal Finance PWA</span>
+        <span class="ai-badge">AI-Augmented</span>
+      </div>
+      <h4>MyWallet — Shared Finance Tracker</h4>
+      <p>Bilingual Progressive Web App for shared household finance management, built around a real biweekly payday cycle. Tracks income, expenses, recurring bills, and custom reminders. Features a React 19 frontend with Recharts visualizations, a Flask REST API, and a daily cron job for recurring item generation and push notifications via VAPID. Installable on iOS and Android. Developed with Claude (Anthropic) as AI pair-programmer.</p>
+      <div class="project-techs"><span class="tech">React 19</span><span class="tech">Vite</span><span class="tech">Python</span><span class="tech">Flask</span><span class="tech">PostgreSQL</span><span class="tech">SQLAlchemy</span><span class="tech">Railway</span><span class="tech">PWA</span><span class="tech">i18n</span><span class="tech">Recharts</span></div>
+      <div class="project-links">
+        <a href="https://claude.ai/code/artifact/483e6a64-cf6c-4bac-8058-ed32a316389e" target="_blank" class="project-link">Architecture overview →</a>
+        <span style="width:1px;height:12px;background:var(--border);display:inline-block;"></span>
+        <span style="font-size:0.68rem;color:var(--ink-muted);">Built with Claude AI (Anthropic)</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:1rem;">
+        <span class="project-tag" style="margin-bottom:0;">Full-Stack · Production App</span>
+        <span class="ai-badge">AI-Augmented</span>
+      </div>
+      <h4>Community Management Platform — PWA</h4>
+      <p>End-to-end web application deployed in production for two community organizations, with real users. I volunteer as its developer and administrator. Includes real-time messaging (WebSockets), push notifications (VAPID), ministry scheduling with role-based access, multilingual support (ES/EN), announcements with PDF viewer, password recovery via email API, and a daily Bible verse feed. Installable as a native app on iOS and Android. Developed in collaboration with Claude (Anthropic) as AI pair-programmer.</p>
+      <div class="project-techs"><span class="tech">Python</span><span class="tech">Flask</span><span class="tech">PostgreSQL</span><span class="tech">Socket.IO</span><span class="tech">SQLAlchemy</span><span class="tech">Railway</span><span class="tech">Cloudinary</span><span class="tech">PWA</span><span class="tech">i18n</span></div>
+      <div class="project-links">
+        <a href="https://claude.ai/code/artifact/4d65511b-7b4f-495f-b49f-2360d068a766" target="_blank" class="project-link">Architecture overview →</a>
+        <span style="width:1px;height:12px;background:var(--border);display:inline-block;"></span>
+        <span style="font-size:0.68rem;color:var(--ink-muted);">Built with Claude AI (Anthropic)</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <span class="project-tag">Web Development · Python</span>
+      <h4>Student Health Data — Flask Web App</h4>
+      <p>Full-stack web application built with Flask and SQLite to explore student wellness metrics — stress level, sleep quality, physical activity, mood, and health risk indicators — across a dataset of 1,000 student records. Started as a group course assignment and extended into a portfolio project: a filterable data table, an interactive dashboard with 8 Plotly charts, an insights page with data-driven recommendations, and a Random Forest risk predictor that takes a student profile as input.</p>
+      <div class="project-techs"><span class="tech">Python</span><span class="tech">Flask</span><span class="tech">SQLite</span><span class="tech">Plotly</span><span class="tech">scikit-learn</span><span class="tech">Render</span></div>
+      <div class="project-links">
+        <a href="https://student-health-app.onrender.com/" target="_blank" class="project-link">Live demo →</a>
+        <span style="width:1px;height:12px;background:var(--border);display:inline-block;"></span>
+        <a href="https://github.com/pamela-gatica/student-health-flask-app" target="_blank" class="project-link">View on GitHub →</a>
+      </div>
+    </div>
+    <div class="project-card">
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:1rem;">
+        <span class="project-tag" style="margin-bottom:0;">Google Sheets Add-on · Automation</span>
+        <span class="ai-badge">AI-Augmented</span>
+      </div>
+      <h4>Role Designation Scheduler</h4>
+      <p>Google Sheets add-on built with Apps Script that auto-generates weekly role assignment schedules across two independent rotation queues (14 participants total), with a sidebar UI for managing availability, replacements, and cancellations — no server required. Uses a priority-counter algorithm to keep rotations fair, and shifts queues automatically when a slot is cancelled. Developed with Claude (Anthropic) as AI pair-programmer.</p>
+      <div class="project-techs"><span class="tech">Google Apps Script</span><span class="tech">Google Sheets API</span><span class="tech">HtmlService</span><span class="tech">JavaScript</span><span class="tech">clasp</span></div>
+      <div class="project-links">
+        <a href="https://claude.ai/code/artifact/363b6507-7f95-414e-afeb-cb7b1b53d32e" target="_blank" class="project-link">Architecture overview →</a>
+        <span style="width:1px;height:12px;background:var(--border);display:inline-block;"></span>
+        <span style="font-size:0.68rem;color:var(--ink-muted);">Built with Claude AI (Anthropic)</span>
+      </div>
+    </div>
+
     <!-- ── DATA ANALYTICS ── -->
+    <div class="category-spacer"></div>
     <div class="category-header">
       <span class="category-header-label">Data Analytics</span>
       <span class="category-header-count">12 projects</span>
@@ -475,96 +677,6 @@
       <div class="project-techs"><span class="tech">SPSS</span><span class="tech">ANOVA</span><span class="tech">Chi-Square</span><span class="tech">Psychometrics</span><span class="tech">Survey Research</span></div>
       <div class="project-links">
         <a href="assets/parenting-styles-research.pdf" target="_blank" class="project-link">View presentation (Spanish) →</a>
-      </div>
-    </div>
-
-    <!-- ── WEB & APP DEVELOPMENT ── -->
-    <div class="category-spacer"></div>
-    <div class="category-header">
-      <span class="category-header-label">Web &amp; App Development</span>
-      <span class="category-header-count">6 projects</span>
-    </div>
-
-    <div class="project-card">
-      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:1rem;">
-        <span class="project-tag" style="margin-bottom:0;">Full-Stack · Own Business</span>
-        <span class="ai-badge">AI-Augmented</span>
-      </div>
-      <h4>RhemaDyn Solutions — Website &amp; Business Panel</h4>
-      <p>Bilingual (EN/ES) website for my web development business, paired with a private admin panel to run it. Visitors request a project through the site; the panel manages requests, clients, proposals, billing and online payments (Stripe), a calendar, finances, and visit analytics, with email notifications and push alerts to my phone. Secured with CSRF protection, rate limiting, and a strict Content Security Policy. Developed with Claude (Anthropic) as AI pair-programmer.</p>
-      <div class="project-techs"><span class="tech">Python</span><span class="tech">Flask</span><span class="tech">PostgreSQL</span><span class="tech">SQLAlchemy</span><span class="tech">Stripe</span><span class="tech">Railway</span><span class="tech">PWA</span><span class="tech">i18n</span></div>
-      <div class="project-links">
-        <a href="https://rhemadyn.com" target="_blank" class="project-link">Visit site →</a>
-        <span style="width:1px;height:12px;background:var(--border);display:inline-block;"></span>
-        <span style="font-size:0.68rem;color:var(--ink-muted);">Built with Claude AI (Anthropic)</span>
-      </div>
-    </div>
-    <div class="project-card">
-      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:1rem;">
-        <span class="project-tag" style="margin-bottom:0;">Full-Stack · Small Business</span>
-        <span class="ai-badge">AI-Augmented</span>
-      </div>
-      <h4>Seba_Crea Sweet Creations — Orders Platform</h4>
-      <p>Bilingual (EN/ES) website and order-management panel for a handcrafted cake-topper business I co-own. Customers request quotes with reference photos; the private panel handles orders and quotations, card payments, inventory, recipes, finances, and visit tracking, with email notifications and push alerts. Running in production on its own domain. Developed with Claude (Anthropic) as AI pair-programmer.</p>
-      <div class="project-techs"><span class="tech">Python</span><span class="tech">Flask</span><span class="tech">PostgreSQL</span><span class="tech">SQLAlchemy</span><span class="tech">Pillow</span><span class="tech">Railway</span><span class="tech">PWA</span><span class="tech">i18n</span></div>
-      <div class="project-links">
-        <a href="https://sebacreasweet.com" target="_blank" class="project-link">Visit site →</a>
-        <span style="width:1px;height:12px;background:var(--border);display:inline-block;"></span>
-        <span style="font-size:0.68rem;color:var(--ink-muted);">Built with Claude AI (Anthropic)</span>
-      </div>
-    </div>
-
-    <div class="project-card">
-      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:1rem;">
-        <span class="project-tag" style="margin-bottom:0;">Full-Stack · Personal Finance PWA</span>
-        <span class="ai-badge">AI-Augmented</span>
-      </div>
-      <h4>MyWallet — Shared Finance Tracker</h4>
-      <p>Bilingual Progressive Web App for shared household finance management, built around a real biweekly payday cycle. Tracks income, expenses, recurring bills, and custom reminders. Features a React 19 frontend with Recharts visualizations, a Flask REST API, and a daily cron job for recurring item generation and push notifications via VAPID. Installable on iOS and Android. Developed with Claude (Anthropic) as AI pair-programmer.</p>
-      <div class="project-techs"><span class="tech">React 19</span><span class="tech">Vite</span><span class="tech">Python</span><span class="tech">Flask</span><span class="tech">PostgreSQL</span><span class="tech">SQLAlchemy</span><span class="tech">Railway</span><span class="tech">PWA</span><span class="tech">i18n</span><span class="tech">Recharts</span></div>
-      <div class="project-links">
-        <a href="https://claude.ai/code/artifact/483e6a64-cf6c-4bac-8058-ed32a316389e" target="_blank" class="project-link">Architecture overview →</a>
-        <span style="width:1px;height:12px;background:var(--border);display:inline-block;"></span>
-        <span style="font-size:0.68rem;color:var(--ink-muted);">Built with Claude AI (Anthropic)</span>
-      </div>
-    </div>
-    <div class="project-card">
-      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:1rem;">
-        <span class="project-tag" style="margin-bottom:0;">Full-Stack · Production App</span>
-        <span class="ai-badge">AI-Augmented</span>
-      </div>
-      <h4>Community Management Platform — PWA</h4>
-      <p>End-to-end web application deployed in production for two community organizations, with real users. I volunteer as its developer and administrator. Includes real-time messaging (WebSockets), push notifications (VAPID), ministry scheduling with role-based access, multilingual support (ES/EN), announcements with PDF viewer, password recovery via email API, and a daily Bible verse feed. Installable as a native app on iOS and Android. Developed in collaboration with Claude (Anthropic) as AI pair-programmer.</p>
-      <div class="project-techs"><span class="tech">Python</span><span class="tech">Flask</span><span class="tech">PostgreSQL</span><span class="tech">Socket.IO</span><span class="tech">SQLAlchemy</span><span class="tech">Railway</span><span class="tech">Cloudinary</span><span class="tech">PWA</span><span class="tech">i18n</span></div>
-      <div class="project-links">
-        <a href="https://claude.ai/code/artifact/4d65511b-7b4f-495f-b49f-2360d068a766" target="_blank" class="project-link">Architecture overview →</a>
-        <span style="width:1px;height:12px;background:var(--border);display:inline-block;"></span>
-        <span style="font-size:0.68rem;color:var(--ink-muted);">Built with Claude AI (Anthropic)</span>
-      </div>
-    </div>
-    <div class="project-card">
-      <span class="project-tag">Web Development · Python</span>
-      <h4>Student Health Data — Flask Web App</h4>
-      <p>Full-stack web application built with Flask and SQLite to explore student wellness metrics — stress level, sleep quality, physical activity, mood, and health risk indicators — across a dataset of 1,000 student records. Started as a group course assignment and extended into a portfolio project: a filterable data table, an interactive dashboard with 8 Plotly charts, an insights page with data-driven recommendations, and a Random Forest risk predictor that takes a student profile as input.</p>
-      <div class="project-techs"><span class="tech">Python</span><span class="tech">Flask</span><span class="tech">SQLite</span><span class="tech">Plotly</span><span class="tech">scikit-learn</span><span class="tech">Render</span></div>
-      <div class="project-links">
-        <a href="https://student-health-app.onrender.com/" target="_blank" class="project-link">Live demo →</a>
-        <span style="width:1px;height:12px;background:var(--border);display:inline-block;"></span>
-        <a href="https://github.com/pamela-gatica/student-health-flask-app" target="_blank" class="project-link">View on GitHub →</a>
-      </div>
-    </div>
-    <div class="project-card">
-      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:1rem;">
-        <span class="project-tag" style="margin-bottom:0;">Google Sheets Add-on · Automation</span>
-        <span class="ai-badge">AI-Augmented</span>
-      </div>
-      <h4>Role Designation Scheduler</h4>
-      <p>Google Sheets add-on built with Apps Script that auto-generates weekly role assignment schedules across two independent rotation queues (14 participants total), with a sidebar UI for managing availability, replacements, and cancellations — no server required. Uses a priority-counter algorithm to keep rotations fair, and shifts queues automatically when a slot is cancelled. Developed with Claude (Anthropic) as AI pair-programmer.</p>
-      <div class="project-techs"><span class="tech">Google Apps Script</span><span class="tech">Google Sheets API</span><span class="tech">HtmlService</span><span class="tech">JavaScript</span><span class="tech">clasp</span></div>
-      <div class="project-links">
-        <a href="https://claude.ai/code/artifact/363b6507-7f95-414e-afeb-cb7b1b53d32e" target="_blank" class="project-link">Architecture overview →</a>
-        <span style="width:1px;height:12px;background:var(--border);display:inline-block;"></span>
-        <span style="font-size:0.68rem;color:var(--ink-muted);">Built with Claude AI (Anthropic)</span>
       </div>
     </div>
   </div>
@@ -682,68 +794,68 @@
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;" class="fade-in cert-grid">
 
     <!-- Card 1: DataCamp (tall) -->
-    <div style="background:#ffffff;border:1px solid var(--border);border-radius:3px;padding:1.5rem;border-top:3px solid var(--gold-bright);">
-      <div style="font-size:0.65rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--blue);background:var(--blue-light);padding:0.22rem 0.6rem;border-radius:2px;display:inline-block;margin-bottom:0.9rem;">DataCamp</div>
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.5rem;border-top:3px solid var(--gold-bright);">
+      <div style="font-size:0.65rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent-2);background:var(--blue-light);font-family:var(--mono);padding:0.22rem 0.6rem;border-radius:2px;display:inline-block;margin-bottom:0.9rem;">DataCamp</div>
       <h4 style="font-weight:500;font-size:0.9rem;color:var(--blue);margin-bottom:0.7rem;">Machine Learning & Python</h4>
       <ul style="list-style:none;display:flex;flex-direction:column;gap:0.35rem;">
-        <li style="font-size:0.78rem;color:var(--ink-muted);display:flex;gap:6px;"><span style="color:var(--gold);">›</span>End-to-End Machine Learning</li>
-        <li style="font-size:0.78rem;color:var(--ink-muted);display:flex;gap:6px;"><span style="color:var(--gold);">›</span>Supervised Learning with scikit-learn</li>
-        <li style="font-size:0.78rem;color:var(--ink-muted);display:flex;gap:6px;"><span style="color:var(--gold);">›</span>Intro to Predictive Analytics</li>
-        <li style="font-size:0.78rem;color:var(--ink-muted);display:flex;gap:6px;"><span style="color:var(--gold);">›</span>Linear Classifiers in Python</li>
-        <li style="font-size:0.78rem;color:var(--ink-muted);display:flex;gap:6px;"><span style="color:var(--gold);">›</span>Feature Engineering for ML</li>
-        <li style="font-size:0.78rem;color:var(--ink-muted);display:flex;gap:6px;"><span style="color:var(--gold);">›</span>Model Validation in Python</li>
-        <li style="font-size:0.78rem;color:var(--ink-muted);display:flex;gap:6px;"><span style="color:var(--gold);">›</span>Hyperparameter Tuning in Python</li>
-        <li style="font-size:0.78rem;color:var(--ink-muted);display:flex;gap:6px;"><span style="color:var(--gold);">›</span>ML with Tree-Based Models in Python</li>
-        <li style="font-size:0.78rem;color:var(--ink-muted);display:flex;gap:6px;"><span style="color:var(--gold);">›</span>Cluster Analysis in Python</li>
-        <li style="font-size:0.78rem;color:var(--ink-muted);display:flex;gap:6px;"><span style="color:var(--gold);">›</span>Explainable AI (XAI) Concepts</li>
-        <li style="font-size:0.78rem;color:var(--ink-muted);display:flex;gap:6px;"><span style="color:var(--gold);">›</span>Hypothesis Testing in Python</li>
-        <li style="font-size:0.78rem;color:var(--ink-muted);display:flex;gap:6px;"><span style="color:var(--gold);">›</span>Sampling in Python</li>
+        <li style="font-size:0.78rem;color:var(--ink-soft);display:flex;gap:6px;"><span style="color:var(--accent);">›</span>End-to-End Machine Learning</li>
+        <li style="font-size:0.78rem;color:var(--ink-soft);display:flex;gap:6px;"><span style="color:var(--accent);">›</span>Supervised Learning with scikit-learn</li>
+        <li style="font-size:0.78rem;color:var(--ink-soft);display:flex;gap:6px;"><span style="color:var(--accent);">›</span>Intro to Predictive Analytics</li>
+        <li style="font-size:0.78rem;color:var(--ink-soft);display:flex;gap:6px;"><span style="color:var(--accent);">›</span>Linear Classifiers in Python</li>
+        <li style="font-size:0.78rem;color:var(--ink-soft);display:flex;gap:6px;"><span style="color:var(--accent);">›</span>Feature Engineering for ML</li>
+        <li style="font-size:0.78rem;color:var(--ink-soft);display:flex;gap:6px;"><span style="color:var(--accent);">›</span>Model Validation in Python</li>
+        <li style="font-size:0.78rem;color:var(--ink-soft);display:flex;gap:6px;"><span style="color:var(--accent);">›</span>Hyperparameter Tuning in Python</li>
+        <li style="font-size:0.78rem;color:var(--ink-soft);display:flex;gap:6px;"><span style="color:var(--accent);">›</span>ML with Tree-Based Models in Python</li>
+        <li style="font-size:0.78rem;color:var(--ink-soft);display:flex;gap:6px;"><span style="color:var(--accent);">›</span>Cluster Analysis in Python</li>
+        <li style="font-size:0.78rem;color:var(--ink-soft);display:flex;gap:6px;"><span style="color:var(--accent);">›</span>Explainable AI (XAI) Concepts</li>
+        <li style="font-size:0.78rem;color:var(--ink-soft);display:flex;gap:6px;"><span style="color:var(--accent);">›</span>Hypothesis Testing in Python</li>
+        <li style="font-size:0.78rem;color:var(--ink-soft);display:flex;gap:6px;"><span style="color:var(--accent);">›</span>Sampling in Python</li>
       </ul>
     </div>
 
     <!-- Card 2: LinkedIn Learning (tall, combined) -->
-    <div style="background:#ffffff;border:1px solid var(--border);border-radius:3px;padding:1.5rem;border-top:3px solid var(--gold);">
-      <div style="font-size:0.65rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--blue);background:var(--blue-light);padding:0.22rem 0.6rem;border-radius:2px;display:inline-block;margin-bottom:0.9rem;">LinkedIn Learning</div>
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.5rem;border-top:3px solid var(--gold);">
+      <div style="font-size:0.65rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent-2);background:var(--blue-light);font-family:var(--mono);padding:0.22rem 0.6rem;border-radius:2px;display:inline-block;margin-bottom:0.9rem;">LinkedIn Learning</div>
       <h4 style="font-weight:500;font-size:0.9rem;color:var(--blue);margin-bottom:0.7rem;">AI & Responsible AI</h4>
       <ul style="list-style:none;display:flex;flex-direction:column;gap:0.35rem;">
-        <li style="font-size:0.78rem;color:var(--ink-muted);display:flex;gap:6px;"><span style="color:var(--gold);">›</span>Artificial Intelligence for Students</li>
-        <li style="font-size:0.78rem;color:var(--ink-muted);display:flex;gap:6px;"><span style="color:var(--gold);">›</span>Introduction to Artificial Intelligence</li>
-        <li style="font-size:0.78rem;color:var(--ink-muted);display:flex;gap:6px;"><span style="color:var(--gold);">›</span>Foundations of Responsible AI</li>
-        <li style="font-size:0.78rem;color:var(--ink-muted);display:flex;gap:6px;"><span style="color:var(--gold);">›</span>No-Code AI</li>
-        <li style="font-size:0.78rem;color:var(--ink-muted);display:flex;gap:6px;"><span style="color:var(--gold);">›</span>Responsible AI Principles & Applications</li>
+        <li style="font-size:0.78rem;color:var(--ink-soft);display:flex;gap:6px;"><span style="color:var(--accent);">›</span>Artificial Intelligence for Students</li>
+        <li style="font-size:0.78rem;color:var(--ink-soft);display:flex;gap:6px;"><span style="color:var(--accent);">›</span>Introduction to Artificial Intelligence</li>
+        <li style="font-size:0.78rem;color:var(--ink-soft);display:flex;gap:6px;"><span style="color:var(--accent);">›</span>Foundations of Responsible AI</li>
+        <li style="font-size:0.78rem;color:var(--ink-soft);display:flex;gap:6px;"><span style="color:var(--accent);">›</span>No-Code AI</li>
+        <li style="font-size:0.78rem;color:var(--ink-soft);display:flex;gap:6px;"><span style="color:var(--accent);">›</span>Responsible AI Principles & Applications</li>
       </ul>
       <div style="height:1px;background:var(--border);margin:1rem 0;"></div>
       <h4 style="font-weight:500;font-size:0.9rem;color:var(--blue);margin-bottom:0.7rem;">Project Management & Tools</h4>
       <ul style="list-style:none;display:flex;flex-direction:column;gap:0.35rem;">
-        <li style="font-size:0.78rem;color:var(--ink-muted);display:flex;gap:6px;"><span style="color:var(--gold);">›</span>Agile Foundations</li>
-        <li style="font-size:0.78rem;color:var(--ink-muted);display:flex;gap:6px;"><span style="color:var(--gold);">›</span>Project Management Simplified</li>
-        <li style="font-size:0.78rem;color:var(--ink-muted);display:flex;gap:6px;"><span style="color:var(--gold);">›</span>Learning Jira (Cloud Edition)</li>
-        <li style="font-size:0.78rem;color:var(--ink-muted);display:flex;gap:6px;"><span style="color:var(--gold);">›</span>Learning Jira Leveraging Sprints</li>
-        <li style="font-size:0.78rem;color:var(--ink-muted);display:flex;gap:6px;"><span style="color:var(--gold);">›</span>Querying Microsoft SQL Server 2022</li>
+        <li style="font-size:0.78rem;color:var(--ink-soft);display:flex;gap:6px;"><span style="color:var(--accent);">›</span>Agile Foundations</li>
+        <li style="font-size:0.78rem;color:var(--ink-soft);display:flex;gap:6px;"><span style="color:var(--accent);">›</span>Project Management Simplified</li>
+        <li style="font-size:0.78rem;color:var(--ink-soft);display:flex;gap:6px;"><span style="color:var(--accent);">›</span>Learning Jira (Cloud Edition)</li>
+        <li style="font-size:0.78rem;color:var(--ink-soft);display:flex;gap:6px;"><span style="color:var(--accent);">›</span>Learning Jira Leveraging Sprints</li>
+        <li style="font-size:0.78rem;color:var(--ink-soft);display:flex;gap:6px;"><span style="color:var(--accent);">›</span>Querying Microsoft SQL Server 2022</li>
       </ul>
     </div>
 
     <!-- Card 3: Microsoft Azure AI (smaller) -->
-    <div style="background:#ffffff;border:1px solid var(--border);border-radius:3px;padding:1.5rem;border-top:3px solid var(--blue-mid);">
-      <div style="font-size:0.65rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--blue);background:var(--blue-light);padding:0.22rem 0.6rem;border-radius:2px;display:inline-block;margin-bottom:0.9rem;">Microsoft</div>
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.5rem;border-top:3px solid var(--accent-2);">
+      <div style="font-size:0.65rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent-2);background:var(--blue-light);font-family:var(--mono);padding:0.22rem 0.6rem;border-radius:2px;display:inline-block;margin-bottom:0.9rem;">Microsoft</div>
       <h4 style="font-weight:500;font-size:0.9rem;color:var(--blue);margin-bottom:0.7rem;">Azure AI Fundamentals</h4>
       <ul style="list-style:none;display:flex;flex-direction:column;gap:0.35rem;">
-        <li style="font-size:0.78rem;color:var(--ink-muted);display:flex;gap:6px;"><span style="color:var(--gold);">›</span>AI Overview</li>
-        <li style="font-size:0.78rem;color:var(--ink-muted);display:flex;gap:6px;"><span style="color:var(--gold);">›</span>Computer Vision</li>
-        <li style="font-size:0.78rem;color:var(--ink-muted);display:flex;gap:6px;"><span style="color:var(--gold);">›</span>Natural Language Processing</li>
-        <li style="font-size:0.78rem;color:var(--ink-muted);display:flex;gap:6px;"><span style="color:var(--gold);">›</span>Document Intelligence & Knowledge Mining</li>
-        <li style="font-size:0.78rem;color:var(--ink-muted);display:flex;gap:6px;"><span style="color:var(--gold);">›</span>Generative AI</li>
+        <li style="font-size:0.78rem;color:var(--ink-soft);display:flex;gap:6px;"><span style="color:var(--accent);">›</span>AI Overview</li>
+        <li style="font-size:0.78rem;color:var(--ink-soft);display:flex;gap:6px;"><span style="color:var(--accent);">›</span>Computer Vision</li>
+        <li style="font-size:0.78rem;color:var(--ink-soft);display:flex;gap:6px;"><span style="color:var(--accent);">›</span>Natural Language Processing</li>
+        <li style="font-size:0.78rem;color:var(--ink-soft);display:flex;gap:6px;"><span style="color:var(--accent);">›</span>Document Intelligence & Knowledge Mining</li>
+        <li style="font-size:0.78rem;color:var(--ink-soft);display:flex;gap:6px;"><span style="color:var(--accent);">›</span>Generative AI</li>
       </ul>
     </div>
 
     <!-- Card 4: Coursera & Other (smaller) -->
-    <div style="background:#ffffff;border:1px solid var(--border);border-radius:3px;padding:1.5rem;border-top:3px solid #1E3A5F;">
-      <div style="font-size:0.65rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--blue);background:var(--blue-light);padding:0.22rem 0.6rem;border-radius:2px;display:inline-block;margin-bottom:0.9rem;">Coursera & Other</div>
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.5rem;border-top:3px solid var(--accent);">
+      <div style="font-size:0.65rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent-2);background:var(--blue-light);font-family:var(--mono);padding:0.22rem 0.6rem;border-radius:2px;display:inline-block;margin-bottom:0.9rem;">Coursera & Other</div>
       <h4 style="font-weight:500;font-size:0.9rem;color:var(--blue);margin-bottom:0.7rem;">HR Systems & Research</h4>
       <ul style="list-style:none;display:flex;flex-direction:column;gap:0.35rem;">
-        <li style="font-size:0.78rem;color:var(--ink-muted);display:flex;gap:6px;"><span style="color:var(--gold);">›</span>Workday Human Capital Management for Business — Completed May 28, 2026</li>
-        <li style="font-size:0.78rem;color:var(--ink-muted);display:flex;gap:6px;"><span style="color:var(--gold);">›</span>Introduction to Data Science — Cisco Networking Academy · Sep 27, 2024</li>
-        <li style="font-size:0.78rem;color:var(--ink-muted);display:flex;gap:6px;"><span style="color:var(--gold);">›</span>CITI Program — Human Research: Data or Specimens Only (Basic Course) — Completed Jan 7, 2026 · Valid until Jan 7, 2029 · MIT Affiliates</li>
+        <li style="font-size:0.78rem;color:var(--ink-soft);display:flex;gap:6px;"><span style="color:var(--accent);">›</span>Workday Human Capital Management for Business — Completed May 28, 2026</li>
+        <li style="font-size:0.78rem;color:var(--ink-soft);display:flex;gap:6px;"><span style="color:var(--accent);">›</span>Introduction to Data Science — Cisco Networking Academy · Sep 27, 2024</li>
+        <li style="font-size:0.78rem;color:var(--ink-soft);display:flex;gap:6px;"><span style="color:var(--accent);">›</span>CITI Program — Human Research: Data or Specimens Only (Basic Course) — Completed Jan 7, 2026 · Valid until Jan 7, 2029 · MIT Affiliates</li>
       </ul>
     </div>
 
@@ -757,6 +869,7 @@
       <p class="section-label">Contact</p>
       <h2 class="section-title">Let's work together.</h2>
       <p>Open to Data Analyst, Business Analyst, HR Analyst, People Analytics, and HR Generalist roles — in Windsor–Essex or remote within Canada. Authorized to work in Canada.</p>
+      <p>Need a custom website, app, or dashboard for your business? Let's talk, or visit <a href="https://rhemadyn.com" target="_blank">RhemaDyn Solutions</a>.</p>
     </div>
     <div class="contact-links">
       <a href="https://www.linkedin.com/in/pamela-gatica-analytics" target="_blank" class="contact-link">
@@ -778,8 +891,33 @@
 <footer>
   <div class="footer-line" style="width:60px;"></div>
   <div class="footer-left">Crafted by <strong>Pamela Gatica</strong> — Windsor, Ontario · 2026</div>
-  <div class="footer-right">DATA ANALYTICS · HR · PEOPLE STRATEGY</div>
+  <div class="footer-right">HR · DATA ANALYTICS · WEB &amp; APP DEVELOPMENT</div>
 </footer>
 
+<script>
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var els = document.querySelectorAll('.fade-in');
+  if ('IntersectionObserver' in window && !reduce) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+    }, { threshold: 0.08 });
+    els.forEach(function(el){ io.observe(el); });
+  } else { els.forEach(function(el){ el.classList.add('visible'); }); }
+
+  var el = document.getElementById('typed-word');
+  if (!el || reduce) return;
+  var words = ['custom websites', 'web apps', 'admin panels', 'dashboards', 'data insights'];
+  var w = 0, i = words[0].length, deleting = true;
+  function tick(){
+    var word = words[w];
+    if (deleting) { i--; if (i <= 0) { deleting = false; w = (w + 1) % words.length; } }
+    else { i++; if (i >= words[w].length) { deleting = true; el.textContent = words[w]; return setTimeout(tick, 1800); } }
+    el.textContent = words[w].slice(0, Math.max(i,0));
+    setTimeout(tick, deleting ? 45 : 85);
+  }
+  setTimeout(tick, 2200);
+})();
+</script>
 </body>
 </html>
